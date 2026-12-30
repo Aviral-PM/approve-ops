@@ -1,5 +1,7 @@
 # ApproveOps
 
+[![Tests and evaluations](https://github.com/Aviral-PM/approve-ops/actions/workflows/evals.yml/badge.svg?branch=main)](https://github.com/Aviral-PM/approve-ops/actions/workflows/evals.yml)
+
 Can a maker publish more than the checker approved? In [63 local cases](EVALS.md), the gate blocked 52 attempts and allowed 11, with no unexpected decisions. Twelve processes tried to spend one grant concurrently. Only one document was written. The tests simulate the checker and measure local writes, not customer usage.
 
 ApproveOps gates a local `publish(collection, name, body)` operation. Publication creates an immutable document in a SQLite collection. A human checks the full proposed document and signs its unique proposal ID. The gate verifies the signatures and the exact action before writing any document.
