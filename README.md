@@ -2,6 +2,12 @@
 
 [![Tests and evaluations](https://github.com/Aviral-PM/approve-ops/actions/workflows/evals.yml/badge.svg?branch=main)](https://github.com/Aviral-PM/approve-ops/actions/workflows/evals.yml)
 
+An AI agent that can publish things should not be able to publish more than a human approved. ApproveOps is a local demonstration of one way to enforce that: a person approves one exact document, the tool writes that document once, and it refuses anything else, such as an edited version, a second copy or a replay of the same request. It is a command-line demo that runs on your own machine, not a service.
+
+**Platform: this needs macOS with Swift 6 and the Apple command line tools. It will not build on Linux**, because it uses CryptoKit, Darwin and `xcrun`.
+
+The rest of this page uses the project's own terms. The agent is the "maker". The human reviewer is the "checker". The approval is a single-use "grant". The component that enforces the rules is the "gate".
+
 Can a maker publish more than the checker approved? In [63 local cases](EVALS.md), the gate blocked 52 attempts and allowed 11, with no unexpected decisions. Twelve processes tried to spend one grant concurrently. Only one document was written. The tests simulate the checker and measure local writes, not customer usage.
 
 ApproveOps gates a local `publish(collection, name, body)` operation. Publication creates an immutable document in a SQLite collection. A human checks the full proposed document and signs its unique proposal ID. The gate verifies the signatures and the exact action before writing any document.
