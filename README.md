@@ -24,10 +24,6 @@ make eval
 
 `make check` typechecks Swift with warnings as errors, runs strict Swift format lint and Python indentation checks, then drives the compiled CLI. `make eval` runs the suite again and writes [the measured cases](EVALS.md) after every assertion passes. Tests create disposable keys and databases in the system temporary directory. The checker confirmation is automated in tests.
 
-## Sample run
-
-> **Pending a real run.** The terminal output for this section has not been captured yet. It will be pasted here, unedited, from a run of the [walkthrough below](#try-one-publication) on macOS. It will show one approval, one publication, and the same publication request being refused with `used` when it is submitted a second time.
-
 ## Roles and trust
 
 - The agent controls only the maker signing key. The maker can propose and request execution.
